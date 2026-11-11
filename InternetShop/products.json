@@ -1,0 +1,79 @@
+[
+    {
+        "id": 1,
+        "name": "Смартфон Galaxy A35",
+        "category": "Смартфоны",
+        "price": 27990,
+        "quantity": 12
+    },
+    {
+        "id": 2,
+        "name": "Смартфон Redmi Note 13",
+        "category": "Смартфоны",
+        "price": 19990,
+        "quantity": 8
+    },
+    {
+        "id": 3,
+        "name": "Смартфон realme 12",
+        "category": "Смартфоны",
+        "price": 17490,
+        "quantity": 0
+    },
+    {
+        "id": 4,
+        "name": "Наушники AirDots Pro",
+        "category": "Аудио",
+        "price": 3490,
+        "quantity": 25
+    },
+    {
+        "id": 5,
+        "name": "Наушники JBL Tune 520",
+        "category": "Аудио",
+        "price": 4990,
+        "quantity": 14
+    },
+    {
+        "id": 6,
+        "name": "Колонка JBL Go 3",
+        "category": "Аудио",
+        "price": 3290,
+        "quantity": 9
+    },
+    {
+        "id": 7,
+        "name": "Ноутбук Vivobook 15",
+        "category": "Ноутбуки",
+        "price": 54990,
+        "quantity": 5
+    },
+    {
+        "id": 8,
+        "name": "Ноутбук IdeaPad Slim 3",
+        "category": "Ноутбуки",
+        "price": 49990,
+        "quantity": 2
+    },
+    {
+        "id": 9,
+        "name": "Мышь Logitech M190",
+        "category": "Аксессуары",
+        "price": 990,
+        "quantity": 40
+    },
+    {
+        "id": 10,
+        "name": "Клавиатура Defender",
+        "category": "Аксессуары",
+        "price": 1290,
+        "quantity": 22
+    },
+    {
+        "id": 11,
+        "name": "Зарядное устройство 20 Вт",
+        "category": "Аксессуары",
+        "price": 1190,
+        "quantity": 30
+    }
+]

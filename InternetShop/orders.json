@@ -1,0 +1,25 @@
+[
+    {
+        "id": 1,
+        "date": "11.11.2026 19:20",
+        "client": "burmalda67",
+        "client_fio": "Бурмалда Сикс Севен",
+        "address": "Стартовая ул. д. 37 кв. 105",
+        "phone": "+7932-683-94-67",
+        "delivery_date": "12.11.2026",
+        "status": "Доставлен",
+        "payment": "Оплачен",
+        "courier": "kurier1",
+        "reason": "",
+        "items": [
+            {
+                "product_id": 8,
+                "name": "Ноутбук IdeaPad Slim 3",
+                "price": 49990,
+                "quantity": 1,
+                "status": "Отобрана"
+            }
+        ],
+        "cost": 49990
+    }
+]
