@@ -1,11 +1,11 @@
-# utils.py - работа с файлами данных и общие функции (компонент «Хранение данных»)
+# utils.py – работа с файлами данных и общие функции
 import json
 import os
 from datetime import datetime
 
 FOLDER = os.path.dirname(os.path.abspath(__file__))
 
-# Статусы заказа (диаграмма состояний)
+# Статусы заказа
 OFORMLEN = "Оформлен"
 OPLACHEN = "Оплачен"
 SBORKA = "Сборка"
@@ -17,7 +17,7 @@ NE_DOSTAVLEN = "Не доставлен"
 OTMENEN = "Отменён"
 
 
-# ---------- загрузка и сохранение файлов ----------
+# Чтение и запись файлов
 def load(name):
     try:
         with open(os.path.join(FOLDER, name), "r", encoding="utf-8") as file:
@@ -61,7 +61,6 @@ def save_all(users, products, orders):
     save_orders(orders)
 
 
-# ---------- общие функции ----------
 def now():
     return datetime.now().strftime("%d.%m.%Y %H:%M")
 
@@ -70,6 +69,7 @@ def new_id(items):
     return max([item["id"] for item in items], default=0) + 1
 
 
+# Общие функции
 def find_user(users, login):
     for user in users:
         if user["login"] == login:
@@ -85,23 +85,19 @@ def find_product(products, product_id):
 
 
 def send_message(users, to, text):
-    """Отправить сообщение пользователю (to = логин) или всем пользователям роли (to = роль)."""
     for user in users:
         if user["login"] == to or user["role"] == to:
             user.setdefault("messages", []).append(now() + "  " + text)
 
 
 def order_cost(order):
-    """Рассчитать стоимость заказа (исключённые позиции не учитываются)."""
     return sum(item["price"] * item["quantity"] for item in order["items"] if item["status"] != "Исключена")
 
 
 def check_card(number, date, cvv):
-    """Проверка данных банковской карты (учебная оплата). Возвращает текст ошибки или пустую строку."""
     number = number.replace(" ", "")
     if len(number) != 16 or not number.isdigit():
         return "Номер карты должен содержать 16 цифр."
-    # алгоритм Луна - проверка правильности номера карты
     total = 0
     for i, digit in enumerate(reversed(number)):
         d = int(digit)
@@ -119,12 +115,21 @@ def check_card(number, date, cvv):
     if len(cvv) != 3 or not cvv.isdigit():
         return "CVV - три цифры на обратной стороне карты."
     if number == "4000000000000002":
-        return "Оплата не прошла: банк отклонил операцию."
+        return "Банк отклонил операцию."
     return ""
 
 
-def cancel_order(order, products, users, reason):
-    """Отмена заказа: товары возвращаются на склад, оплата возвращается клиенту."""
+def add_history(order, action, user=None):
+    who = "%s (%s)" % (user["fio"], user["role"]) if user else "Система"
+    order.setdefault("history", []).append({"time": now(), "action": action, "user": who})
+
+
+def last_action(order):
+    history = order.get("history", [])
+    return history[-1]["time"] + " - " + history[-1]["action"] if history else ""
+
+
+def cancel_order(order, products, users, reason, user=None):
     for item in order["items"]:
         if item["status"] != "Исключена":
             product = find_product(products, item["product_id"])
@@ -135,6 +140,7 @@ def cancel_order(order, products, users, reason):
         order["payment"] = "Возвращён"
         text += " Оплата %d руб. возвращена на карту." % order["cost"]
     order["status"] = OTMENEN
+    add_history(order, "Заказ отменён: " + reason + (", оплата возвращена клиенту" if order["payment"] == "Возвращён" else ""), user)
     free_courier(order, users)
     send_message(users, order["client"], text)
     send_message(users, "Диспетчер", text)

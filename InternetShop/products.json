@@ -46,28 +46,28 @@
         "name": "Ноутбук Vivobook 15",
         "category": "Ноутбуки",
         "price": 54990,
-        "quantity": 5
+        "quantity": 4
     },
     {
         "id": 8,
         "name": "Ноутбук IdeaPad Slim 3",
         "category": "Ноутбуки",
         "price": 49990,
-        "quantity": 2
+        "quantity": 1
     },
     {
         "id": 9,
         "name": "Мышь Logitech M190",
         "category": "Аксессуары",
         "price": 990,
-        "quantity": 40
+        "quantity": 39
     },
     {
         "id": 10,
         "name": "Клавиатура Defender",
         "category": "Аксессуары",
         "price": 1290,
-        "quantity": 22
+        "quantity": 21
     },
     {
         "id": 11,
